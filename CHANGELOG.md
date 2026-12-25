@@ -51,6 +51,7 @@ So your change should look like:
 ### Fixed
 
 - Fixed calling `shake` with a zero intensity causing a divide-by-zero and wiping the screen (#1231) - @dragoncoder047
+- Fixed `NavMesh.getWaypointPath()` crashing for points off the mesh, and for two points in one polygon with `type: "edges"` - @Hassaan-rk0
 
 ### Examples
 

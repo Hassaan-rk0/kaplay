@@ -225,12 +225,16 @@ export class NavMesh implements Graph {
         const goalPolygon = this._getLocation(goal);
 
         // Points are not within the navigation mesh
-        if (startPolygon === undefined || goalPolygon === undefined) {
+        if (!startPolygon || !goalPolygon) {
             return [];
         }
 
-        // TODO: Remove non-null assertion
-        const path = this.getPath(startPolygon!.id, goalPolygon!.id);
+        // No edges to cross
+        if (startPolygon === goalPolygon) {
+            return [start, goal];
+        }
+
+        const path = this.getPath(startPolygon.id, goalPolygon.id);
 
         // No path was found
         if (!path) {
