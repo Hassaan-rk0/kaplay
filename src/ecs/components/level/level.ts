@@ -547,11 +547,10 @@ export function level(map: string[], opt: LevelCompOpt): LevelComp {
             const worldDirection = this.toWorld(origin.add(direction)).sub(
                 worldOrigin,
             );
-            const invTileWidth = 1 / this.tileWidth();
-            const levelOrigin = origin.scale(invTileWidth);
+            const toTiles = vec2(1 / this.tileWidth(), 1 / this.tileHeight());
             const hit = raycastGrid(
-                levelOrigin,
-                direction,
+                origin.scale(toTiles),
+                direction.scale(toTiles),
                 (tilePos: Vec2) => {
                     const tiles = this.getAt(tilePos);
                     if (tiles.some((t) => t.isObstacle)) {
@@ -581,7 +580,7 @@ export function level(map: string[], opt: LevelCompOpt): LevelComp {
                     }
                     if (minHit) {
                         minHit.point = this.fromWorld(minHit.point).scale(
-                            invTileWidth,
+                            toTiles,
                         );
                     }
                     return minHit || false;
@@ -589,7 +588,10 @@ export function level(map: string[], opt: LevelCompOpt): LevelComp {
                 64,
             );
             if (hit) {
-                hit.point = hit.point.scale(this.tileWidth());
+                hit.point = hit.point.scale(
+                    this.tileWidth(),
+                    this.tileHeight(),
+                );
             }
             return hit;
         },

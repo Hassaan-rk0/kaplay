@@ -51,6 +51,7 @@ So your change should look like:
 ### Fixed
 
 - Fixed calling `shake` with a zero intensity causing a divide-by-zero and wiping the screen (#1231) - @dragoncoder047
+- Fixed `level.raycast()` missing its target on non-square tiles, and returning the wrong `fraction` for obstacle tiles - @Hassaan-rk0
 
 ### Examples
 
