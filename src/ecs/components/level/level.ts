@@ -695,15 +695,17 @@ export function level(map: string[], opt: LevelCompOpt): LevelComp {
 
                 for (const next of neighbours) {
                     const newCost = (costSoFar.get(current) || 0)
-                        + getCost(current, next, previous, turnCostOpt)
-                        + getHeuristic(next, goal);
+                        + getCost(current, next, previous, turnCostOpt);
                     if (
                         !costSoFar.has(next)
                         // TODO: Remove non-null assertion
                         || newCost < costSoFar.get(next)!
                     ) {
                         costSoFar.set(next, newCost);
-                        frontier.insert({ cost: newCost, node: next });
+                        frontier.insert({
+                            cost: newCost + getHeuristic(next, goal),
+                            node: next,
+                        });
                         cameFrom.set(next, current);
                     }
                 }

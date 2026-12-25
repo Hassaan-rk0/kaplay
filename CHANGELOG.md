@@ -51,6 +51,7 @@ So your change should look like:
 ### Fixed
 
 - Fixed calling `shake` with a zero intensity causing a divide-by-zero and wiping the screen (#1231) - @dragoncoder047
+- Fixed A* pathfinding adding the heuristic to the path cost, which could give routes that cost more than necessary - @Hassaan-rk0
 
 ### Examples
 

@@ -134,14 +134,16 @@ export function aStarSearch(
         const neighbors = graph.getNeighbors(current!);
         for (let next of neighbors) {
             const newCost = (costSoFar.get(current!) || 0)
-                + graph.getCost(current!, next)
-                + graph.getHeuristic(next, goal);
+                + graph.getCost(current!, next);
             if (
                 !costSoFar.has(next)
                 || newCost < costSoFar.get(next)!
             ) {
                 costSoFar.set(next, newCost);
-                frontier.insert({ cost: newCost, node: next });
+                frontier.insert({
+                    cost: newCost + graph.getHeuristic(next, goal),
+                    node: next,
+                });
                 cameFrom.set(next, current!);
             }
         }
