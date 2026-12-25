@@ -98,6 +98,7 @@ export function agent(opts: AgentCompOpt = {}): AgentComp {
                                     target,
                                     {
                                         allowDiagonals: this.allowDiagonals,
+                                        turnCost: this.turnCost,
                                     },
                                 );
                                 if (path) {
@@ -163,6 +164,7 @@ export function agent(opts: AgentCompOpt = {}): AgentComp {
             return {
                 speed: this.agentSpeed,
                 allowDiagonals: this.allowDiagonals,
+                turnCost: this.turnCost,
             };
         },
     };

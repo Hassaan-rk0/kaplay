@@ -51,6 +51,7 @@ So your change should look like:
 ### Fixed
 
 - Fixed calling `shake` with a zero intensity causing a divide-by-zero and wiping the screen (#1231) - @dragoncoder047
+- Fixed `agent()` losing `turnCost` when serialized, and when the path is recalculated after the map changes - @Hassaan-rk0
 
 ### Examples
 
