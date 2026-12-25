@@ -131,19 +131,30 @@ export class NavGrid implements Graph {
             return [start, goal];
         }
 
-        return [start, ...aStarSearch(this, start, goal), goal];
+        // A one-way connection can leave no route
+        return aStarSearch(this, start, goal) ?? [];
     }
 
     getWaypointPath(
         start: Vec2,
         goal: Vec2,
     ): Vec2[] {
+        // A column past the edge would wrap around to the next row
+        const width = this._columns * this._tileWidth;
+        const height = this._rows * this._tileHeight;
+        const isOutside = (p: Vec2) =>
+            p.x < 0 || p.x >= width || p.y < 0 || p.y >= height;
+        if (isOutside(start) || isOutside(goal)) {
+            return [];
+        }
+
         const path = this.getPath(
             this._getTile(start.x, start.y),
             this._getTile(goal.x, goal.y),
         );
 
-        if (!path) {
+        // No path was found
+        if (path.length === 0) {
             return [];
         }
 
@@ -154,7 +165,7 @@ export class NavGrid implements Graph {
             start,
             ...path.slice(1, -1).map(tile => (vec2(
                 this._getTileX(tile) * this._tileWidth + dx,
-                this._getTileY(tile) * this._tileWidth + dy,
+                this._getTileY(tile) * this._tileHeight + dy,
             ))),
             goal,
         ];

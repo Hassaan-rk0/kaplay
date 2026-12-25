@@ -51,6 +51,7 @@ So your change should look like:
 ### Fixed
 
 - Fixed calling `shake` with a zero intensity causing a divide-by-zero and wiping the screen (#1231) - @dragoncoder047
+- Fixed `NavGrid` paths repeating their first and last tiles, using the tile width as the tile height, and returning a straight line when there is no path or a point is outside the grid - @Hassaan-rk0
 
 ### Examples
 
