@@ -218,7 +218,7 @@ export class DecisionTree {
                         a,
                         o,
                     );
-                    const attribute = attributes[index];
+                    const attribute = a[index];
                     const n = node.addValueNode(value, attribute);
                     createBranches(n, d, a, o, index);
                 }
