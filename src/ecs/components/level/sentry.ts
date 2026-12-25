@@ -110,9 +110,6 @@ export function sentry(
             return _k.game.root.query(candidates);
         };
     const checkFrequency = opts.checkFrequency || 1;
-    const directionVector = typeof opts.direction === "number"
-        ? Vec2.fromAngle(opts.direction)
-        : opts.direction;
     let t = 0;
     return {
         id: "sentry",
@@ -138,12 +135,13 @@ export function sentry(
         ) {
             const dir: Vec2 | undefined = (typeof direction === "number"
                 ? Vec2.fromAngle(direction)
-                : direction) || directionVector;
-            const fov: number | undefined = fieldOfView || opts.fieldOfView;
+                : direction) || this.direction;
+            const fov: number | undefined = fieldOfView || this.fieldOfView;
             if (!dir || !fov || fov >= 360) return true;
             const halfAngle = fov / 2;
             return obj.pos
-                && dir.angleBetween(obj.pos.sub(this.pos)) <= halfAngle;
+                && Math.abs(dir.angleBetween(obj.pos.sub(this.pos)))
+                    <= halfAngle;
         },
         hasLineOfSight(
             this: GameObj<SentryComp | PosComp>,
@@ -163,14 +161,12 @@ export function sentry(
                 let objects = get();
                 // If fieldOfView is used, keep only object within view
                 if (
-                    objects.length && directionVector && this.fieldOfView
+                    objects.length && this.direction && this.fieldOfView
                     && this.fieldOfView < 360
                 ) {
-                    const halfAngle = this.fieldOfView / 2;
                     objects = objects.filter(o =>
                         o.pos
-                        && directionVector.angleBetween(o.pos.sub(this.pos))
-                            <= halfAngle
+                        && this.isWithinFieldOfView(o as GameObj<PosComp>)
                     );
                 }
                 // If lineOfSight is used, raycast
