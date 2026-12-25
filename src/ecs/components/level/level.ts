@@ -353,7 +353,7 @@ export function level(map: string[], opt: LevelCompOpt): LevelComp {
         const right = x < numColumns - 1
             && edgeMap![node] & EdgeMask.Right
             && costMap![node + 1] !== Infinity;
-        const bottom = node < numColumns * numRows - numColumns - 1
+        const bottom = node < numColumns * (numRows - 1)
             && edgeMap![node] & EdgeMask.Bottom
             && costMap![node + numColumns] !== Infinity;
         if (diagonals) {
