@@ -51,6 +51,7 @@ So your change should look like:
 ### Fixed
 
 - Fixed calling `shake` with a zero intensity causing a divide-by-zero and wiping the screen (#1231) - @dragoncoder047
+- Fixed `particles()` without `lifeTime` crashing after one second - @Hassaan-rk0
 
 ### Examples
 

@@ -312,7 +312,11 @@ export function particles(popt: ParticlesOpt, eopt: EmitterOpt): ParticlesComp {
                     continue;
                 }
                 const progress = p.progress;
-                const colorIndex = Math.floor(progress * colors.length);
+                // Without a lifeTime, progress keeps growing past 1, so
+                // stay on the last entry of each list
+                const indexIn = (length: number) =>
+                    Math.min(Math.floor(progress * length), length - 1);
+                const colorIndex = indexIn(colors.length);
                 const color = colorIndex < colors.length - 1
                     ? lerp(
                         colors[colorIndex],
@@ -326,7 +330,7 @@ export function particles(popt: ParticlesOpt, eopt: EmitterOpt): ParticlesComp {
                         ),
                     )
                     : colors[colorIndex];
-                const opacityIndex = Math.floor(progress * opacities.length);
+                const opacityIndex = indexIn(opacities.length);
                 const opacity = opacityIndex < opacities.length - 1
                     ? lerp(
                         opacities[opacityIndex],
@@ -341,9 +345,9 @@ export function particles(popt: ParticlesOpt, eopt: EmitterOpt): ParticlesComp {
                     )
                     : opacities[opacityIndex];
 
-                const quadIndex = Math.floor(progress * quads.length);
+                const quadIndex = indexIn(quads.length);
                 const quad = quads[quadIndex];
-                const scaleIndex = Math.floor(progress * scales.length);
+                const scaleIndex = indexIn(scales.length);
                 const scale = scales[scaleIndex];
                 // TODO: lerp scale
                 const angle = deg2rad(p.angle);
