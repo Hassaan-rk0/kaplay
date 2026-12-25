@@ -717,8 +717,9 @@ export function level(map: string[], opt: LevelCompOpt): LevelComp {
             while (node !== start) {
                 let cameNode = cameFrom.get(node);
 
+                // The search never reached the goal
                 if (cameNode === undefined) {
-                    throw new Error("Bug in pathfinding algorithm");
+                    return null;
                 }
 
                 node = cameNode;
