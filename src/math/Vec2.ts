@@ -337,7 +337,7 @@ export class Vec2 {
      * @since v3000.0
      */
     project(on: Vec2) {
-        return on.scale(on.dot(this) / on.len());
+        return on.scale(on.dot(this) / on.slen());
     }
 
     /**

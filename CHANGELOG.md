@@ -51,6 +51,7 @@ So your change should look like:
 ### Fixed
 
 - Fixed calling `shake` with a zero intensity causing a divide-by-zero and wiping the screen (#1231) - @dragoncoder047
+- Fixed `Vec2.project()` and `Vec2.reject()` returning wrong results when the vector projected onto isn't a unit vector - @Hassaan-rk0
 
 ### Examples
 

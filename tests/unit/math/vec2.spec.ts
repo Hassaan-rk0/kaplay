@@ -133,3 +133,24 @@ test("Vec2.dot(vec2(1, 0), vec2(1, 1)) should return 1", () => {
     const d = Vec2.dot(vec2(1, 0), vec2(1, 1));
     expect(d).toBeCloseTo(1);
 });
+
+test("vec2(3, 4).project(vec2(2, 0)) should return Vec2(3, 0)", () => {
+    const v = vec2(3, 4).project(vec2(2, 0));
+    expect(v.x).toBeCloseTo(3);
+    expect(v.y).toBeCloseTo(0);
+});
+
+test("project() should not depend on the length of the vector projected onto", () => {
+    const short = vec2(3, 4).project(vec2(1, 1));
+    const long = vec2(3, 4).project(vec2(10, 10));
+    expect(short.x).toBeCloseTo(3.5);
+    expect(short.y).toBeCloseTo(3.5);
+    expect(long.x).toBeCloseTo(short.x);
+    expect(long.y).toBeCloseTo(short.y);
+});
+
+test("vec2(3, 4).reject(vec2(2, 0)) should return Vec2(0, 4)", () => {
+    const v = vec2(3, 4).reject(vec2(2, 0));
+    expect(v.x).toBeCloseTo(0);
+    expect(v.y).toBeCloseTo(4);
+});
